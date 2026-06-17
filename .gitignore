@@ -1,0 +1,36 @@
+# Virtual environments
+.venv/
+.venv-gpu/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Large data files
+Hasil/*.npy
+Hasil/train_x_tiles/
+Hasil/train_y_tiles/
+Hasil/test_x_tiles/
+Hasil/test_y_tiles/
+Hasil/prediction_tiles/
+
+# Large binary/media files
+*.mp4
+*.zip
+*.h5
+*.tif
+*.tiff
+
+# macOS
+.DS_Store
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/

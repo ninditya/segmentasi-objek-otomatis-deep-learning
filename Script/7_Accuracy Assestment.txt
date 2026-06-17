@@ -1,0 +1,30 @@
+- Ubah tipe data
+test_yy = test_yy.astype('uint8')
+pred_test = pred_test.astype('uint8')
+
+- Mendifinisikan matriks untuk Accuracy Assestment
+def calculate_metrics(ground_truth, predicted_mask):
+    # Flatten the binary masks to 1D arrays
+    ground_truth = ground_truth.ravel()
+    predicted_mask = predicted_mask.ravel()
+
+    # True Positives, False Positives, False Negatives
+    TP = np.sum((ground_truth == 1) & (predicted_mask == 1))
+    FP = np.sum((ground_truth == 0) & (predicted_mask == 1))
+    FN = np.sum((ground_truth == 1) & (predicted_mask == 0))
+
+    # True Negatives (optional, may not be needed for all cases)
+    TN = np.sum((ground_truth == 0) & (predicted_mask == 0))
+
+    # Calculate Precision, Recall, and F1 Score
+    precision = TP / (TP + FP)
+    recall = TP / (TP + FN)
+    f1_score = 2 * (precision * recall) / (precision + recall)
+
+    # Calculate Intersection over Union (IoU)
+    iou = TP / (TP + FP + FN)
+
+    return precision, recall, f1_score, iou
+
+- Menampilkan Hasil Akurasi 
+print(calculate_metrics(test_yy, pred_test))

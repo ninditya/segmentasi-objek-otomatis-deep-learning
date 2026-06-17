@@ -1,0 +1,43 @@
+- Instalasi dan penyesuaian Library
+!pip install -U "numpy<2.0" tensorflow==2.16.2 ml-dtypes==0.3.2 albumentations geotile fiona
+
+!pip uninstall -y jax jaxlib
+
+- Import Library
+# import necessary libraries
+import glob
+import numpy as np
+import matplotlib.pyplot as plt
+%matplotlib inline
+
+from PIL import Image
+
+from tensorflow.keras import Model
+from tensorflow.keras.layers import (
+    Input,
+    Conv2D,
+    MaxPooling2D,
+    Conv2DTranspose,
+    Concatenate,
+    Dropout
+)
+
+- Connect pada directory
+# connect google drive
+from google.colab import drive
+drive.mount("/content/gdrive")
+
+- Mengatur directory pekerjaan
+# set the working directory
+import os
+os.chdir(r'.../Hasil')
+
+- Load Data
+train_xx_initial = np.load('X_train.npy')
+train_yy_initial = np.load('y_train.npy')
+test_xx = np.load('X_test.npy')
+test_yy = np.load("y_test.npy")
+
+print(train_xx_initial.shape, train_yy_initial.shape, test_xx.shape, test_yy.shape)
+
+- 

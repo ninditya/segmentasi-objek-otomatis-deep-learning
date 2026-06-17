@@ -1,0 +1,24 @@
+# GeoAI – Segmentasi Objek Otomatis
+# Diinstal via: pip install -r requirements.txt
+# (Di Google Colab jalankan dengan: !pip install -r requirements.txt)
+
+# Deep Learning
+tensorflow==2.16.2
+ml-dtypes==0.3.2
+
+# Numpy (harus <2.0 untuk kompatibilitas TF 2.16)
+numpy<2.0
+
+# Augmentasi data
+albumentations>=1.3.0
+
+# Geospasial
+geotile>=0.3.0
+fiona>=1.9.0
+rasterio>=1.3.0
+shapely>=2.0.0
+pyproj>=3.6.0
+
+# Visualisasi & utilitas
+matplotlib>=3.8.0
+Pillow>=10.0.0

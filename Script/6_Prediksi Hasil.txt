@@ -1,0 +1,17 @@
+- Import Library dan Load Hasil Model
+from tensorflow.keras.models import load_model
+model = load_model('.../Hasil/best_weight.h5')
+
+- Melakukan Prediksi
+threshold = 0.5
+
+pred_test = model.predict(test_xx)
+pred_test = (pred_test > threshold).astype(np.uint8)
+print(pred_test.shape)
+
+- Plotting Random Hasil Prediksi untuk Perbandingan
+img = np.random.randint(0, 256)
+plt.imshow(pred_test[img, :, :, 0])
+plt.show()
+plt.imshow(test_yy[img,:,:,0])
+plt.show()

@@ -1,0 +1,60 @@
+- Pendefinisian Augmentasi Data
+import albumentations as A
+import numpy as np
+
+transform = A.Compose([
+    A.HorizontalFlip(p=0.5),
+    A.VerticalFlip(p=0.5),
+    A.Rotate(limit=45, p=0.5),
+    A.Affine(scale=(0.5, 1.5), p=0.5),
+    A.Affine(translate_percent=(-0.2, 0.2), p=0.5),
+])
+
+- Proses Augmentasi
+augmented_images = []
+augmented_masks = []
+
+num_augmentations = 3
+
+for i in range(train_xx_initial.shape[0]):
+    image = train_xx_initial[i]
+    mask  = train_yy_initial[i].astype(np.int32)
+
+    for _ in range(num_augmentations):
+        augmented = transform(image=image, mask=mask)
+
+        augmented_images.append(augmented["image"])
+        augmented_masks.append(augmented["mask"])
+
+augmented_images = np.array(augmented_images)
+augmented_masks  = np.array(augmented_masks)
+
+# append augmented images/masks with original images/masks
+train_xx = np.concatenate((train_xx_initial, augmented_images), axis=0)
+train_yy = np.concatenate((train_yy_initial, augmented_masks), axis=0)
+
+- Release memory (menghapus variabel yang tidak terpakai)
+# release memory
+del augmented_images
+del augmented_masks
+
+- Load Data
+train_xx.max(), train_xx.min(), train_xx.dtype
+
+train_xx.shape, train_yy.shape
+
+num_samples = train_xx.shape[0]
+shuffled_indices = np.random.permutation(num_samples)
+
+train_xx = train_xx[shuffled_indices]
+train_yy = train_yy[shuffled_indices]
+
+- Plot Random Data
+# Let's plot a sample input RGB image and output image with buildings
+img = np.random.randint(0, 1024) #[angka 1024 dapat berubah menyesuaikan pada kasus]
+print(img)
+plt.imshow(train_xx[img, :, :, :3])
+plt.show()
+plt.imshow(train_yy[img, :, :, 0])
+plt.show()
+

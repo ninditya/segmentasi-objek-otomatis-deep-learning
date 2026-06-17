@@ -1,0 +1,18 @@
+- Instalasi Library
+!pip install geotile
+!pip install fiona
+from geotile import GeoTile
+
+- Menghubungkan pada Google Drive
+from google.colab import drive
+drive.mount('/content/drive/')
+
+- Menyesuaikan Lokasi Data 
+PATH_TRAIN_X = r'... .tif'
+PATH_TRAIN_Y = r'... .shp'
+PATH_TEST_X = r'... .tif'
+PATH_TEST_Y = r'... .shp'
+
+- Metadata
+gt_train = GeoTile(PATH_TRAIN_X)
+gt_train.meta

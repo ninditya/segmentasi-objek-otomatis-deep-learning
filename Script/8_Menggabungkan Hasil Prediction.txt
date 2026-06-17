@@ -1,0 +1,44 @@
+- Import Library dan Load Metadata
+from geotile import GeoTile
+
+gt = GeoTile(".../test.tif")
+gt.meta
+
+- Generate Tiles dan Konversi
+gt.generate_tiles(save_tiles=False, stride_x=256, stride_y=256)
+gt.convert_nan_to_zero()
+gt.normalize_tiles()
+
+- Menampilkan ukuran data
+gt.tile_data.shape, gt.tile_data.max(), gt.tile_data.min(), gt.tile_data.dtype
+
+- Melakukan Prediksi
+threshold = 0.5
+
+pred_test = model.predict(gt.tile_data)
+pred_test = (pred_test > threshold).astype(np.uint8)
+print(pred_test.shape)
+
+- Mendefinisikan Data
+gt.tile_data = pred_test
+
+- Menyimpan Hasil Prediction Tiles
+gt.save_tiles("prediction_tiles/")
+
+- Import Library dan Menggabungkan Tiles 
+from geotile import mosaic
+
+mosaic('prediction_tiles/', 'namafile.tif')
+
+- Plot Hasil Prediction
+import rasterio
+import matplotlib.pyplot as plt
+
+with rasterio.open('namafile.tif') as src:
+    img = src.read(1)
+
+plt.figure(figsize=(8,8))
+plt.imshow(img)
+plt.colorbar()
+plt.title('Prediction Mosaic')
+plt.axis('off')

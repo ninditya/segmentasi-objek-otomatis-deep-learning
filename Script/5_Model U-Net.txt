@@ -1,0 +1,77 @@
+- Arsitektur U-Net
+x_in = Input(shape=(256, 256, 3))
+
+'''Encoder'''
+x_temp = Conv2D(32, (3, 3), activation='relu', padding='same')(x_in)
+x_temp = Dropout(0.25)(x_temp)
+x_skip1 = Conv2D(32, (3, 3), activation='relu', padding='same')(x_temp)
+x_temp = MaxPooling2D((2,2))(x_skip1)
+x_temp = Conv2D(32, (3, 3), activation='relu', padding='same')(x_temp)
+x_temp = Dropout(0.25)(x_temp)
+x_skip2 = Conv2D(32, (3, 3), activation='relu', padding='same')(x_temp)
+x_temp = MaxPooling2D((2,2))(x_skip2)
+x_temp = Conv2D(64, (3, 3), activation='relu', padding='same')(x_temp)
+x_temp = Dropout(0.25)(x_temp)
+x_skip3 = Conv2D(64, (3, 3), activation='relu', padding='same')(x_temp)
+x_temp = MaxPooling2D((2,2))(x_skip3)
+x_temp = Conv2D(64, (3, 3), activation='relu', padding='same')(x_temp)
+x_temp = Dropout(0.5)(x_temp)
+x_temp = Conv2D(64, (3, 3), activation='relu', padding='same')(x_temp)
+
+'''Decoder'''
+x_temp = Conv2DTranspose(64, (3, 3), activation='relu',  padding='same')(x_temp)
+x_temp = Dropout(0.5)(x_temp)
+x_temp = Conv2DTranspose(64, (3, 3), strides=(2, 2), activation='relu',  padding='same')(x_temp)
+x_temp = Concatenate()([x_temp, x_skip3])
+x_temp = Conv2DTranspose(64, (3, 3), activation='relu',  padding='same')(x_temp)
+x_temp = Dropout(0.5)(x_temp)
+x_temp = Conv2DTranspose(64, (3, 3), strides=(2, 2), activation='relu',  padding='same')(x_temp)
+x_temp = Concatenate()([x_temp, x_skip2])
+x_temp = Conv2DTranspose(32, (3, 3), activation='relu',  padding='same')(x_temp)
+x_temp = Dropout(0.5)(x_temp)
+x_temp = Conv2DTranspose(32, (3, 3), strides=(2, 2), activation='relu',  padding='same')(x_temp)
+x_temp = Concatenate()([x_temp, x_skip1])
+x_temp = Conv2DTranspose(32, (3, 3), activation='relu',  padding='same')(x_temp)
+x_temp = Dropout(0.5)(x_temp)
+x_temp = Conv2DTranspose(32, (3, 3), activation='relu',  padding='same')(x_temp)
+
+'''Use 1 by 1 Convolution to get desired output bands'''
+x_temp = Conv2D(32, (1, 1), activation='relu', padding='same')(x_temp)
+x_temp = Conv2D(32, (1, 1), activation='relu', padding='same')(x_temp)
+x_out = Conv2D(1, (1, 1), activation='sigmoid', padding='same')(x_temp)
+# use sigmoid activation here because output values are either 0 or 1
+
+model = Model(inputs=x_in, outputs=x_out)
+
+model.compile(loss='binary_crossentropy', optimizer='adam')
+
+model.summary()
+
+- Training Model
+# training model
+import tensorflow as tf
+
+# callback function to stop overfitting the model
+checkpointer = tf.keras.callbacks.ModelCheckpoint("best_weight.h5", monitor="val_loss", verbose=1, save_best_only=True, mode="min")
+earlyStopping = tf.keras.callbacks.EarlyStopping(monitor='val_loss', patience=2, verbose=1, mode='min',restore_best_weights=True)
+
+callbacks = [
+    earlyStopping,
+    checkpointer
+    ]
+history = model.fit(train_xx, train_yy,
+                    validation_data=(test_xx, test_yy),
+                    epochs=5,
+                    batch_size=8,
+                    verbose=1,
+                    callbacks=callbacks)
+
+- Plot Grafik Loss Model
+# plot model loss over training and validation data
+plt.plot(history.history['loss'])
+plt.plot(history.history['val_loss'])
+plt.title('Model Loss')
+plt.ylabel('Loss')
+plt.xlabel('Epoch')
+plt.legend(['Train', 'Test'], loc='upper left')
+plt.show()

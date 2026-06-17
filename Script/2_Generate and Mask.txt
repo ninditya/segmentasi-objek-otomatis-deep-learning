@@ -1,0 +1,55 @@
+- Pemotongan Citra (Tiling) 
+gt_train.generate_tiles(r'.../Hasil/train_x_tiles', prefix='train_')
+gt_train.rasterization(PATH_TRAIN_Y, '.../Hasil/y_train.tif')
+gt_train_y = GeoTile('.../Hasil/y_train.tif')
+gt_train_y.generate_tiles(r'.../Hasil/train_y_tiles', prefix='train_')
+
+- Lanjutan
+gt_test = GeoTile(PATH_TEST_X)
+gt_test.generate_tiles('.../Hasil/test_x_tiles', prefix = 'test_')
+gt_test.rasterization(PATH_TEST_Y, '.../Hasil/y_test.tif')
+gt_test_y = GeoTile('.../Hasil/y_test.tif')
+gt_test_y.generate_tiles(r'.../Hasil/test_y_tiles', prefix = 'test_')
+
+- Generate Tiles dan Menyimpan dalam numpy 
+gt_train.generate_tiles(save_tiles=False)
+gt_train_y.generate_tiles(save_tiles=False)
+gt_train.convert_nan_to_zero()
+
+- Normalisasi nilai piksel
+gt_train.normalize_tiles()
+
+- Load Nilai Data
+import numpy as np
+gt_train.tile_data.min(), gt_train.tile_data.max()
+
+- Langkah yang sama untuk data lainnya 
+gt_train.save_numpy('.../Hasil/X_train.npy')
+gt_train_y.save_numpy('.../Hasil/y_train.npy')
+
+- Menyimpan dalam Numpy
+gt_test.generate_tiles(save_tiles=False)
+gt_test_y.generate_tiles(save_tiles=False)
+gt_test.convert_nan_to_zero()
+gt_test.normalize_tiles()
+gt_test.save_numpy('.../Hasil/X_test.npy')
+gt_test_y.save_numpy('.../Hasil/y_test.npy')
+
+- Load pemeriksaan Data
+import numpy as np
+X_train = np.load('.../Hasil/X_train.npy')
+X_train.max(), X_train.min(), X_train.dtype, X_train.shape
+
+y_train= np.load('.../Hasil/y_train.npy')
+
+- Plot Random Hasil Mask
+import matplotlib.pyplot as plt
+
+fig, (ax1, ax2) = plt.subplots(1,2)
+img = np.random.randint(0, 256) #[angak 256 dapat diubah bergantung pada setiap kasus]
+print(img)
+ax1.imshow(X_train[img, :, :, :3])
+ax2.imshow(y_train[img, :, :, 0])
+ax1.set_title("Image")
+ax2.set_title('Mask')
+plt.show()
